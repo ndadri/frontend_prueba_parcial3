@@ -1,0 +1,341 @@
+/* ============================================================
+   LoginComponent — CSS puro
+   Diseño de dos paneles: Branding izquierdo + Formulario derecho
+   ============================================================ */
+
+/* ── Variables ────────────────────────────────────────────────────────────── */
+:host {
+  --primary:      #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light:#dbeafe;
+  --accent:       #f59e0b;
+  --success:      #10b981;
+  --error:        #ef4444;
+  --text-dark:    #1e293b;
+  --text-muted:   #64748b;
+  --bg-light:     #f8fafc;
+  --border:       #e2e8f0;
+  --card-shadow:  0 20px 60px rgba(0,0,0,0.12);
+  --radius:       12px;
+}
+
+/* ── Layout principal ─────────────────────────────────────────────────────── */
+.login-wrapper {
+  display:         flex;
+  min-height:      100vh;
+  font-family:     'Inter', 'Segoe UI', system-ui, sans-serif;
+  background:      var(--bg-light);
+}
+
+/* ── Panel izquierdo: Branding ─────────────────────────────────────────────── */
+.login-brand {
+  flex:            0 0 45%;
+  background:      linear-gradient(145deg, #1e40af 0%, #1d4ed8 40%, #2563eb 70%, #3b82f6 100%);
+  display:         flex;
+  flex-direction:  column;
+  justify-content: space-between;
+  padding:         3rem 3.5rem;
+  color:           #fff;
+  position:        relative;
+  overflow:        hidden;
+}
+
+/* Decoración geométrica de fondo */
+.login-brand::before {
+  content:  '';
+  position: absolute;
+  top:     -80px;
+  right:   -80px;
+  width:    320px;
+  height:   320px;
+  border-radius: 50%;
+  background:    rgba(255,255,255,0.06);
+}
+
+.login-brand::after {
+  content:  '';
+  position: absolute;
+  bottom:  -60px;
+  left:    -60px;
+  width:    250px;
+  height:   250px;
+  border-radius: 50%;
+  background:    rgba(255,255,255,0.04);
+}
+
+.brand-content {
+  position: relative;
+  z-index:  1;
+}
+
+.brand-icon {
+  font-size:    4rem;
+  margin-bottom:1rem;
+  animation:    spin-slow 20s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.brand-title {
+  font-size:   2.8rem;
+  font-weight: 800;
+  margin:      0 0 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+  font-size:   1.1rem;
+  opacity:     0.85;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.brand-features {
+  list-style: none;
+  padding:    0;
+  margin:     0;
+}
+
+.brand-features li {
+  padding:    0.45rem 0;
+  font-size:  0.95rem;
+  opacity:    0.9;
+  display:    flex;
+  align-items:center;
+  gap:        0.5rem;
+}
+
+.brand-footer {
+  position: relative;
+  z-index:  1;
+  opacity:  0.6;
+  font-size:0.8rem;
+}
+
+/* ── Panel derecho: Formulario ─────────────────────────────────────────────── */
+.login-panel {
+  flex:            1;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         2rem;
+}
+
+.login-card {
+  width:        100%;
+  max-width:    420px;
+  background:   #fff;
+  border-radius:var(--radius);
+  box-shadow:   var(--card-shadow);
+  padding:      2.5rem;
+  animation:    fade-in 0.4s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Encabezado del card ──────────────────────────────────────────────────── */
+.login-header {
+  text-align:    center;
+  margin-bottom: 2rem;
+}
+
+.login-avatar {
+  width:          64px;
+  height:         64px;
+  background:     var(--primary-light);
+  border-radius:  50%;
+  display:        inline-flex;
+  align-items:    center;
+  justify-content:center;
+  font-size:      2rem;
+  margin-bottom:  1rem;
+  border:         3px solid var(--primary);
+}
+
+.login-header h2 {
+  font-size:   1.6rem;
+  font-weight: 700;
+  color:       var(--text-dark);
+  margin:      0 0 0.5rem;
+}
+
+.login-desc {
+  color:     var(--text-muted);
+  font-size: 0.9rem;
+  margin:    0;
+}
+
+/* ── Grupos de formulario ─────────────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display:       block;
+  font-size:     0.875rem;
+  font-weight:   600;
+  color:         var(--text-dark);
+  margin-bottom: 0.4rem;
+}
+
+.label-icon {
+  margin-right: 0.3rem;
+}
+
+.form-group input {
+  width:         100%;
+  padding:       0.7rem 1rem;
+  border:        2px solid var(--border);
+  border-radius: 8px;
+  font-size:     0.95rem;
+  color:         var(--text-dark);
+  background:    var(--bg-light);
+  transition:    border-color 0.2s, box-shadow 0.2s;
+  box-sizing:    border-box;
+  outline:       none;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  box-shadow:   0 0 0 3px rgba(37, 99, 235, 0.15);
+  background:   #fff;
+}
+
+.form-group.has-error input {
+  border-color: var(--error);
+}
+
+.form-group.has-error input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* ── Input de contraseña con toggle ──────────────────────────────────────── */
+.input-password-wrapper {
+  position: relative;
+}
+
+.input-password-wrapper input {
+  padding-right: 3rem;
+}
+
+.toggle-password {
+  position:   absolute;
+  right:      0.75rem;
+  top:        50%;
+  transform:  translateY(-50%);
+  background: none;
+  border:     none;
+  cursor:     pointer;
+  font-size:  1.1rem;
+  padding:    0;
+  line-height:1;
+  color:      var(--text-muted);
+  transition: color 0.2s;
+}
+
+.toggle-password:hover {
+  color: var(--primary);
+}
+
+/* ── Mensajes de error de validación ──────────────────────────────────────── */
+.error-msg {
+  display:    block;
+  color:      var(--error);
+  font-size:  0.78rem;
+  margin-top: 0.3rem;
+  font-weight:500;
+  animation:  fade-in 0.2s ease-out;
+}
+
+/* ── Alerta de error de servidor ─────────────────────────────────────────── */
+.alert-error {
+  background:    #fef2f2;
+  border:        1px solid #fecaca;
+  border-left:   4px solid var(--error);
+  border-radius: 8px;
+  padding:       0.75rem 1rem;
+  font-size:     0.875rem;
+  color:         #b91c1c;
+  margin-bottom: 1.25rem;
+  display:       flex;
+  align-items:   center;
+  gap:           0.5rem;
+  animation:     fade-in 0.3s ease-out;
+}
+
+/* ── Botón de login ───────────────────────────────────────────────────────── */
+.btn-login {
+  width:         100%;
+  padding:       0.875rem;
+  background:    linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color:         #fff;
+  border:        none;
+  border-radius: 8px;
+  font-size:     1rem;
+  font-weight:   700;
+  cursor:        pointer;
+  transition:    transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  letter-spacing:0.3px;
+}
+
+.btn-login:hover:not(:disabled) {
+  transform:  translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.btn-login:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-login:disabled {
+  opacity: 0.7;
+  cursor:  not-allowed;
+}
+
+.spinner {
+  display:    inline-block;
+  animation:  pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── Nota de acceso técnico ─────────────────────────────────────────────── */
+.login-note {
+  margin-top:  1.5rem;
+  padding-top: 1.25rem;
+  border-top:  1px dashed var(--border);
+  text-align:  center;
+}
+
+.login-note p {
+  font-size: 0.8rem;
+  color:     var(--text-muted);
+  margin:    0;
+}
+
+.login-note strong {
+  color: var(--primary);
+}
+
+/* ── Responsivo ───────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .login-wrapper  { flex-direction: column; }
+  .login-brand    {
+    flex: none;
+    padding: 2rem;
+    min-height: 200px;
+  }
+  .brand-title    { font-size: 2rem; }
+  .brand-features { display: none; }
+  .login-panel    { padding: 1.5rem 1rem; }
+  .login-card     { padding: 2rem 1.5rem; }
+}

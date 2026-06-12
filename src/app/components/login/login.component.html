@@ -1,0 +1,116 @@
+<!-- ============================================================
+     LoginComponent — TechService
+     ============================================================ -->
+<div class="login-wrapper">
+
+  <!-- Panel izquierdo: Branding -->
+  <div class="login-brand">
+    <div class="brand-content">
+      <div class="brand-icon"></div>
+      <h1 class="brand-title">TechService</h1>
+      <p class="brand-subtitle">
+        Sistema de Gestión de<br>Mantenimiento Industrial
+      </p>
+      <ul class="brand-features">
+        <li>✔ Mantenimiento Preventivo</li>
+        <li>✔ Mantenimiento Correctivo</li>
+        <li>✔ Seguimiento de Equipos</li>
+        <li>✔ Órdenes de Trabajo en Tiempo Real</li>
+      </ul>
+    </div>
+    <div class="brand-footer">
+      <small>ITQ · Evaluación Final LP2 · 2024</small>
+    </div>
+  </div>
+
+  <!-- Panel derecho: Formulario -->
+  <div class="login-panel">
+    <div class="login-card">
+
+      <!-- Encabezado -->
+      <div class="login-header">
+        <div class="login-avatar">
+        </div>
+        <h2>Acceso de Cliente</h2>
+        <p class="login-desc">Ingrese sus credenciales para acceder al portal empresarial</p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate id="form-login">
+
+        <!-- Usuario -->
+        <div class="form-group" [class.has-error]="username.invalid && username.touched">
+          <label for="input-username">
+            Usuario
+          </label>
+          <input
+            id="input-username"
+            type="text"
+            formControlName="username"
+            placeholder="ej. cliente1"
+            autocomplete="username"
+            [attr.aria-invalid]="username.invalid && username.touched">
+          <span class="error-msg" *ngIf="username.errors?.['required'] && username.touched">
+            El usuario es requerido.
+          </span>
+          <span class="error-msg" *ngIf="username.errors?.['minlength'] && username.touched">
+            Mínimo 3 caracteres.
+          </span>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group" [class.has-error]="password.invalid && password.touched">
+          <label for="input-password">
+            Contraseña
+          </label>
+          <div class="input-password-wrapper">
+            <input
+              id="input-password"
+              [type]="mostrarPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              [attr.aria-invalid]="password.invalid && password.touched">
+            <button
+              type="button"
+              id="btn-toggle-password"
+              class="toggle-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+              {{ mostrarPassword ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+          <span class="error-msg" *ngIf="password.errors?.['required'] && password.touched">
+            La contraseña es requerida.
+          </span>
+          <span class="error-msg" *ngIf="password.errors?.['minlength'] && password.touched">
+            Mínimo 6 caracteres.
+          </span>
+        </div>
+
+        <!-- Alerta de error del servidor -->
+        <div class="alert-error" *ngIf="errorMensaje" role="alert" id="login-error-alert">
+          {{ errorMensaje }}
+        </div>
+
+        <!-- Botón Submit -->
+        <button
+          type="submit"
+          id="btn-login-submit"
+          class="btn-login"
+          [disabled]="cargando">
+          <span *ngIf="!cargando">Iniciar Sesión →</span>
+          <span *ngIf="cargando" class="spinner">Verificando...</span>
+        </button>
+
+      </form>
+
+      <!-- Nota de acceso técnico -->
+      <div class="login-note">
+        <p>¿Eres técnico de campo? Usa el <strong>cliente SOAP</strong> con tus credenciales JAAS.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>

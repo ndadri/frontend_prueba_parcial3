@@ -1,0 +1,201 @@
+<!-- ============================================================
+     DashboardClienteComponent — Panel del Cliente Empresarial
+     ============================================================ -->
+<div class="dashboard-layout">
+
+  <!-- ── Barra lateral ─────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-name">TechService</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button
+        id="btn-nav-equipos"
+        class="nav-item"
+        [class.active]="vistaActiva === 'equipos'"
+        (click)="cambiarVista('equipos')">
+        <span>Mis Equipos</span>
+      </button>
+
+      <button
+        id="btn-nav-nueva-orden"
+        class="nav-item"
+        [class.active]="vistaActiva === 'nueva-orden'"
+        (click)="cambiarVista('nueva-orden')">
+        <span>Nueva Orden</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">{{ username[0]?.toUpperCase() }}</div>
+        <div class="user-details">
+          <span class="user-name">{{ username }}</span>
+          <span class="user-role">Cliente Empresarial</span>
+        </div>
+      </div>
+      <button id="btn-logout" class="btn-logout" (click)="cerrarSesion()">
+        Salir
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Contenido principal ─────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- ══ VISTA: MIS EQUIPOS ════════════════════════════════════════════ -->
+    <section *ngIf="vistaActiva === 'equipos'" id="section-equipos">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Mis Equipos Industriales</h2>
+          <p class="page-subtitle">Equipos registrados bajo su empresa en el sistema.</p>
+        </div>
+        <button id="btn-refresh-equipos" class="btn-secondary" (click)="cargarEquipos()"
+                [disabled]="equiposCargando">
+          {{ equiposCargando ? 'Cargando...' : 'Actualizar' }}
+        </button>
+      </div>
+
+      <!-- Skeleton loader -->
+      <div class="skeleton-grid" *ngIf="equiposCargando">
+        <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
+      </div>
+
+      <!-- Error -->
+      <div class="alert-error" *ngIf="equiposError && !equiposCargando">
+        {{ equiposError }}
+      </div>
+
+      <!-- Lista vacía -->
+      <div class="empty-state" *ngIf="!equiposCargando && !equiposError && equipos.length === 0">
+        <p>No tiene equipos registrados aún.</p>
+        <small>Contacte al administrador para registrar sus equipos.</small>
+      </div>
+
+      <!-- Grid de equipos -->
+      <div class="equipos-grid" *ngIf="!equiposCargando && equipos.length > 0">
+        <div class="equipo-card" *ngFor="let equipo of equipos" [id]="'equipo-' + equipo.id">
+          <div class="equipo-icon"></div>
+          <div class="equipo-info">
+            <h3 class="equipo-nombre">{{ equipo.nombre }}</h3>
+            <p class="equipo-modelo">{{ equipo.modelo }}</p>
+            <div class="equipo-meta">
+              <span class="meta-item">
+                <span class="meta-label">Serie:</span>
+                <code>{{ equipo.numeroSerie }}</code>
+              </span>
+              <span class="meta-item">
+                <span class="meta-label">Ubicación:</span>
+                {{ equipo.ubicacion }}
+              </span>
+            </div>
+          </div>
+          <button
+            class="btn-orden-rapida"
+            [id]="'btn-orden-equipo-' + equipo.id"
+            (click)="cambiarVista('nueva-orden'); ordenForm.patchValue({ equipoId: equipo.id })">
+            + Orden
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ VISTA: NUEVA ORDEN ════════════════════════════════════════════ -->
+    <section *ngIf="vistaActiva === 'nueva-orden'" id="section-nueva-orden">
+
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Registrar Nueva Orden de Servicio</h2>
+          <p class="page-subtitle">Complete el formulario para solicitar mantenimiento.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form [formGroup]="ordenForm" (ngSubmit)="enviarOrden()" novalidate id="form-nueva-orden">
+
+          <!-- Selección de equipo -->
+          <div class="form-row">
+            <div class="form-group" [class.has-error]="equipoId.invalid && equipoId.touched">
+              <label for="select-equipo">Equipo</label>
+              <select id="select-equipo" formControlName="equipoId">
+                <option value="">— Seleccione un equipo —</option>
+                <option *ngFor="let eq of equipos" [value]="eq.id">
+                  {{ eq.nombre }} — {{ eq.modelo }}
+                </option>
+              </select>
+              <span class="error-msg" *ngIf="equipoId.errors?.['required'] && equipoId.touched">
+                Seleccione un equipo.
+              </span>
+            </div>
+          </div>
+
+          <!-- Tipo y Prioridad -->
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <label for="select-tipo">Tipo de Mantenimiento</label>
+              <select id="select-tipo" formControlName="tipo">
+                <option value="PREVENTIVO">Preventivo</option>
+                <option value="CORRECTIVO">Correctivo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="select-prioridad">Prioridad</label>
+              <select id="select-prioridad" formControlName="prioridad">
+                <option value="BAJA">Baja</option>
+                <option value="MEDIA">Media</option>
+                <option value="ALTA">Alta</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Descripción -->
+          <div class="form-group" [class.has-error]="descripcion.invalid && descripcion.touched">
+            <label for="textarea-descripcion">Descripción del Problema</label>
+            <textarea
+              id="textarea-descripcion"
+              formControlName="descripcion"
+              rows="4"
+              placeholder="Describa detalladamente el problema o el mantenimiento requerido...">
+            </textarea>
+            <span class="error-msg" *ngIf="descripcion.errors?.['required'] && descripcion.touched">
+              La descripción es requerida.
+            </span>
+            <span class="error-msg" *ngIf="descripcion.errors?.['minlength'] && descripcion.touched">
+              Mínimo 10 caracteres.
+            </span>
+          </div>
+
+          <!-- Alertas de resultado -->
+          <div class="alert-success" *ngIf="ordenExito" id="alert-orden-exitosa" role="status">
+            {{ ordenExito }}
+          </div>
+          <div class="alert-error" *ngIf="ordenError" role="alert">
+            {{ ordenError }}
+          </div>
+
+          <!-- Acciones -->
+          <div class="form-actions">
+            <button type="button" class="btn-secondary"
+                    (click)="ordenForm.reset({ tipo: 'CORRECTIVO', prioridad: 'MEDIA' })">
+              Limpiar
+            </button>
+            <button
+              type="submit"
+              id="btn-enviar-orden"
+              class="btn-primary"
+              [disabled]="ordenEnviando">
+              <span *ngIf="!ordenEnviando">Registrar Orden</span>
+              <span *ngIf="ordenEnviando">Enviando...</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+</div>
